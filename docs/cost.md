@@ -28,13 +28,11 @@ day. In a dedicated account the by-service table is the one to trust.
 
 ## Measured
 
-Fill in from `make cost` and `make scanned` during Task 6.
-
 | Date | Event | Athena scanned | Cost so far (tagged) | Cost so far (account) | Notes |
 |---|---|---|---|---|---|
-| | first `make up` + `ingest` + `build` | | | | |
-| | `make down`, then full rebuild | | | | |
-| | +7 days (`make cost`) | | | | target: < $0.25 |
+| 2026-11-21 | first `make up` + `ingest` + `build` | 0.6 MB | n/a (tag not active until 2026-11-30) | — | PASS=61 WARN=0 ERROR=0 in 2 min 6 s |
+| 2026-11-21 | `make down`, then full rebuild | 0.6 MB | n/a | — | teardown clean; rebuild identical row counts (18,522 / 3,033 / 2,019 / 352), parity tests pass, PASS=61 in 2 min 4 s |
+| 2026-12-09 | +18 days (`make cost`, 30-day window) | — | $0.0000112 | about $0.0134 | target was < $0.25 by day 7; well under. See the subsection below. |
 
 ### 2026-12-09: first 30 days
 
