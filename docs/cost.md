@@ -35,3 +35,25 @@ Fill in from `make cost` and `make scanned` during Task 6.
 | | first `make up` + `ingest` + `build` | | | | |
 | | `make down`, then full rebuild | | | | |
 | | +7 days (`make cost`) | | | | target: < $0.25 |
+
+### 2026-12-09: first 30 days
+
+`make cost` run on 2026-12-09, window 2026-11-09 to 2026-12-10 (30 days, UnblendedCost, USD).
+The window includes the 2026-11-21 teardown and rebuild (`make down`, `make up`, ingest, build:
+PASS=61, 0.6 MB scanned). The tag was activated on 2026-11-30, so the project-tagged figure only
+covers spend after that date.
+
+| Service | Cost, whole account (30 days) |
+|---|---|
+| S3 | $0.0106 (Nov $0.0106, Dec $0.0000112) |
+| Athena | $0.0028 |
+| Glue, Lambda, CloudWatch, Tax | $0 |
+| **Total** | **about $0.0134** |
+
+Project-tagged (`Project=snapcount-lakehouse`): $0.00 for November, $0.0000112 for December.
+
+Verdict: about 1.3 cents over 30 days, against the < $1/month target. Milestone 1's cost
+criterion is met.
+
+Caveat: each `make cost` run makes two Cost Explorer API calls at $0.01 each, which is more than
+the stack itself costs in a month. Run it sparingly; the AWS Budget is the ongoing guard.
